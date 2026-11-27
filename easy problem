@@ -5,4 +5,19 @@ from candidates
 where skill IN ('python','Tableau','PostgresSQL')
 group by candidate_ID
 having count(distinct skill)=3
-order by candidate_ID ACS;
+order by candidate_ID ;
+2.Write a query to return the IDs of the Facebook pages that have zero likes. 
+The output should be sorted in ascending order based on the page IDs.
+ANS=sletec page.page_id
+from pages
+left join page_likes
+on page.page_id=page_likes.page_id
+where page_likes.page_id is null
+order by page_id;
+3.Write a query that calculates the total viewership for laptops and mobile devices where mobile is defined as the sum of tablet and phone viewership.
+ Output the total viewership for laptops as laptop_reviews and the total viewership for mobile 
+ devices as mobile_views.
+ ANS= select
+ sum(if(device_type='laptop',1,0))as laptop_views,
+ sum(if(device_type IN ('tablet','mobile),1,0))as mobile_views
+ from viewership;
