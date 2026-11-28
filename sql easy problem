@@ -21,3 +21,18 @@ order by page_id;
  sum(if(device_type='laptop',1,0))as laptop_views,
  sum(if(device_type IN ('tablet','mobile),1,0))as mobile_views
  from viewership;
+ 5 SELECT u.city, 
+SUM(CASE WHEN t.status = 'Completed' THEN 1 ELSE 0 END) as total_orders
+FROM trades as t
+JOIN users as u ON t.user_id = u.user_id
+GROUP BY u.city
+ORDER BY total_orders DESC
+LIMIT 3;
+7 select count(company_id) as duplicate_compaines
+from(
+    select company_id
+    from job_listings
+    group by company_id,title,description
+    having count(*)>1
+ ) as duplicate;
+
