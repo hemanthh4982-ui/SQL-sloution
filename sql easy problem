@@ -35,4 +35,22 @@ from(
     group by company_id,title,description
     having count(*)>1
  ) as duplicate;
+8. SELECT user_id
+FROM emails AS e
+LEFT JOIN texts As t ON e.email_id = t.email_id
+WHERE signup_action = 'Confirmed' AND DATEDIFF(action_date, signup_date) = 1;
+9. select
+drug,
+total_sales-cogs as total_profit
+from pharmacy_scales
+order by total_profit DESC
+LIMIT3;
+10. select manufacturer,
+cou(1),
+sum(cogs-t<otal_sales)loss
+from pharmacy_scales
+where cogs>total_sales
+group by manufacturer
+order by loss DESC;
+
 
